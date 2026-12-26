@@ -3,7 +3,7 @@
 ## 役割分担
 | 項目 | 担当 | 仕組み |
 |---|---|---|
-| コラムの公開 | GitHub Actions | `auto-publish.yml`（10:00 / 18:00 JST）と `daily_column.yml`（8:05 / 17:05 JST ほか）が `run_matching_column_pipeline.py` を実行。4時間の二重投稿ガード付き |
+| コラムの公開 | GitHub Actions | `daily_column.yml`（毎朝 8:05 JST、リトライ 8:15・8:30）が `run_matching_column_pipeline.py` を実行。4時間の二重投稿ガード付きで1日1本（2026-12-21 から。`auto-publish.yml` は手動実行のみ） |
 | コラムの補充 | Claude Code（マーケAI社員） | `editorial_calendar_matching.json` に記事を追記（未公開10本を維持） |
 | 検索データの分析 | GitHub Actions ＋ Claude Code | 毎週月曜9:07 JSTに `docs/marketing/weekly/` へレポートを出力 → AI社員が改善案を作成 |
 

@@ -2,14 +2,11 @@ name: Daily Column Automation Pipeline (Re:en)
 
 on:
   schedule:
-    # Morning Slot (JST 8:05, 8:15, 8:30 = UTC 23:05, 23:15, 23:30)
+    # 1日1本（2026-12-21 オーナー判断で夕方の枠を廃止）
+    # Morning Slot (JST 8:05, 8:15, 8:30 = UTC 23:05, 23:15, 23:30)。8:15・8:30 はリトライで、4時間ガードにより重複公開しない
     - cron: '5 23 * * *'
     - cron: '15 23 * * *'
     - cron: '30 23 * * *'
-    # Evening Slot (JST 17:05, 17:15, 17:30 = UTC 08:05, 08:15, 08:30)
-    - cron: '5 8 * * *'
-    - cron: '15 8 * * *'
-    - cron: '30 8 * * *'
   workflow_dispatch:
 
 permissions:
