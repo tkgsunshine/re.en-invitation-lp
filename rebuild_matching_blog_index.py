@@ -45,6 +45,8 @@ def main():
             title_match = re.search(r'<h1 class="article-header__title">([^<]+)</h1>', content)
             excerpt_match = re.search(r'<meta name="description" content="([^"]+)">', content)
             readtime_match = re.search(r'<span class="article-header__readtime">読了目安: ([^<]+)</span>', content)
+            # 構造化データの更新日（中身が変わった日。scripts/normalize_column_head.py が管理）
+            modified_match = re.search(r'"dateModified":\s*"(\d{4}-\d{2}-\d{2})', content)
             
             cat = cat_match.group(1).strip() if cat_match else "セカンドパートナー"
             date = date_match.group(1).strip() if date_match else "2026.06.01"
@@ -88,7 +90,8 @@ def main():
                 "title": title,
                 "excerpt": excerpt,
                 "img_path": img_path,
-                "readtime": readtime
+                "readtime": readtime,
+                "modified": modified_match.group(1) if modified_match else None
             })
 
     total_count = len(detail_meta_list)
@@ -160,13 +163,22 @@ def main():
     print("Rebuilding column.html card list and sidebar widget...")
     detail_meta_list.sort(key=lambda x: x["vol"], reverse=True)
 
+    # 表示を軽くする（2026-12-22）:
+    # - 1ページ目の10本だけ最初から表示し、11本目以降は hidden にする（app.js のページ送り・絞り込みで表示する。
+    #   以前は全記事を表示してから app.js で隠していたため、画像の読み込みと描き直しが重かった）
+    # - 最初に見える4本は、ふわっと出す演出（reveal）を付けず、画像をすぐ読み込む（1本目は最優先）
+    FIRST_PAGE, ABOVE_FOLD = 10, 4
     cards_html_list = []
-    for meta in detail_meta_list:
+    for idx, meta in enumerate(detail_meta_list):
+        reveal_cls = "" if idx < ABOVE_FOLD else " reveal"
+        hidden_attr = "" if idx < FIRST_PAGE else " hidden"
+        img_loading = ('loading="eager" fetchpriority="high"' if idx == 0
+                       else 'loading="eager"' if idx < ABOVE_FOLD else 'loading="lazy"')
         card_html = f"""              <!-- Card {meta['vol']} -->
-              <a href="{meta['clean_url']}" class="column-card reveal">
+              <a href="{meta['clean_url']}" class="column-card{reveal_cls}"{hidden_attr}>
                 <div class="column-card__thumb">
                   <span class="column-card__badge">{meta['category']}</span>
-                  <img src="{meta['img_path']}" alt="{meta['title']}" class="column-card__img" loading="lazy" width="400" height="250">
+                  <img src="{meta['img_path']}" alt="{meta['title']}" class="column-card__img" {img_loading} width="400" height="250">
                 </div>
                 <div class="column-card__content">
                   <div class="column-card__meta">
@@ -260,7 +272,8 @@ def main():
 
     for meta in detail_meta_list:
         file_loc = f"https://re-en.jp/{meta['clean_url']}"
-        sitemap_entries.append((file_loc, "0.7", "monthly", to_iso(meta["date"])))
+        # lastmod: 公開日と、中身を変えた日（dateModified）の新しいほう
+        sitemap_entries.append((file_loc, "0.7", "monthly", max(to_iso(meta["date"]), meta["modified"] or "")))
 
     url_nodes = []
     for loc, priority, changefreq, lastmod in sitemap_entries:
