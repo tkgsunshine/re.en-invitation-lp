@@ -45,6 +45,8 @@ def main():
             title_match = re.search(r'<h1 class="article-header__title">([^<]+)</h1>', content)
             excerpt_match = re.search(r'<meta name="description" content="([^"]+)">', content)
             readtime_match = re.search(r'<span class="article-header__readtime">読了目安: ([^<]+)</span>', content)
+            # 構造化データの更新日（中身が変わった日。scripts/normalize_column_head.py が管理）
+            modified_match = re.search(r'"dateModified":\s*"(\d{4}-\d{2}-\d{2})', content)
             
             cat = cat_match.group(1).strip() if cat_match else "セカンドパートナー"
             date = date_match.group(1).strip() if date_match else "2026.06.01"
@@ -88,7 +90,8 @@ def main():
                 "title": title,
                 "excerpt": excerpt,
                 "img_path": img_path,
-                "readtime": readtime
+                "readtime": readtime,
+                "modified": modified_match.group(1) if modified_match else None
             })
 
     total_count = len(detail_meta_list)
@@ -260,7 +263,8 @@ def main():
 
     for meta in detail_meta_list:
         file_loc = f"https://re-en.jp/{meta['clean_url']}"
-        sitemap_entries.append((file_loc, "0.7", "monthly", to_iso(meta["date"])))
+        # lastmod: 公開日と、中身を変えた日（dateModified）の新しいほう
+        sitemap_entries.append((file_loc, "0.7", "monthly", max(to_iso(meta["date"]), meta["modified"] or "")))
 
     url_nodes = []
     for loc, priority, changefreq, lastmod in sitemap_entries:

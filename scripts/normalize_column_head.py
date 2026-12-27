@@ -4,10 +4,13 @@
   （古い題名のまま残った重複ブロックを除く。og:url は .html なし）
 - パンくず・ヒーロー画像の alt を、現在のH1に合わせる
 - 「おすすめの記事」（サイドバー）と「関連記事」を、同じカテゴリ・近いテーマの記事に差し替える
+- 構造化データの更新日（dateModified）は、記事の中身（H1・説明文・本文）が変わったときだけ、その日にする
+  （2026-12-22 まで、実行のたびに全記事の更新日が当日になっていた）。中身の指紋を <head> のコメントに残して比べる
 何度実行しても同じ結果になる。run_matching_column_pipeline.py の末尾からも呼ぶ。
 """
 import datetime
 import glob
+import hashlib
 import html as htmllib
 import json
 import os
@@ -17,6 +20,18 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://re-en.jp"
 PILLARS = [17, 112, 54, 114]  # おすすめの記事（サイドバー）に常に出す
 TODAY = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime("%Y-%m-%d")
+
+
+SIG_RE = re.compile(r"\s*<!-- content-sha1: ([0-9a-f]{40}) [^>]*-->")
+
+
+def content_sig(s):
+    """記事の中身（H1・説明文・本文）の指紋。関連記事・おすすめ・<head> のタグは含めない"""
+    g = lambda p: (re.search(p, s, re.S).group(1) if re.search(p, s, re.S) else "")
+    text = "\n".join([htmllib.unescape(g(r'<h1 class="article-header__title">([^<]*)</h1>')),
+                      htmllib.unescape(g(r'<meta name="description" content="([^"]*)"')),
+                      g(r'<div class="article-body">(.*?)<!-- Related')])
+    return hashlib.sha1(re.sub(r"\s+", " ", text).strip().encode("utf-8")).hexdigest()
 
 
 def num(f):
@@ -147,11 +162,21 @@ def fix(n, pages, cal):
     old_blog = next((x for x in scripts if ld_type(x) == "BlogPosting"), "")
     pub = re.search(r'"datePublished":\s*"([^"]+)"', old_blog)
     pub = pub.group(1) if pub else f"{TODAY}T09:00:00+09:00"
+    # 更新日: 中身の指紋が前回と同じなら、前回の更新日のまま。変わった（または指紋がない）ときだけ当日
+    sig = content_sig(p["s"])
+    old_sig = SIG_RE.search(s)
+    old_mod = re.search(r'"dateModified":\s*"([^"]+)"', old_blog)
+    if old_sig and old_mod and old_sig.group(1) == sig:
+        mod = old_mod.group(1)
+    else:
+        mod = f"{TODAY}T09:00:00+09:00"
+    mod = max(mod, pub)
+    s = SIG_RE.sub("", s)
     for x in scripts:
         if ld_type(x) in ("BlogPosting", "BreadcrumbList"):
             s = s.replace(x, "", 1)
     blog = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": h1,
-            "image": [img], "datePublished": pub, "dateModified": f"{TODAY}T09:00:00+09:00",
+            "image": [img], "datePublished": pub, "dateModified": mod,
             "mainEntityOfPage": {"@type": "WebPage", "@id": url},
             "author": {"@type": "Organization", "name": "Re.en 編集部", "url": f"{BASE}/"},
             "publisher": {"@type": "Organization", "name": "Re.en",
@@ -161,7 +186,8 @@ def fix(n, pages, cal):
         {"@type": "ListItem", "position": 1, "name": "ホーム", "item": f"{BASE}/"},
         {"@type": "ListItem", "position": 2, "name": "コラム一覧", "item": f"{BASE}/column"},
         {"@type": "ListItem", "position": 3, "name": h1, "item": url}]}
-    s = s.replace("</head>", "  " + jsonld(blog) + "\n  " + jsonld(crumb) + "\n</head>", 1)
+    s = s.replace("</head>", f"  <!-- content-sha1: {sig} (dateModified の判定用。normalize_column_head.py が更新) -->\n  "
+                  + jsonld(blog) + "\n  " + jsonld(crumb) + "\n</head>", 1)
     # 3. パンくず・ヒーロー画像alt
     s = re.sub(r'(<li class="breadcrumbs__item" aria-current="page"[^>]*>)[^<]*(</li>)', lambda m: m.group(1) + esc(h1) + m.group(2), s, count=1)
     s = re.sub(r'(<header class="article-header">.*?<img [^>]*?alt=")[^"]*(")', lambda m: m.group(1) + esc(h1) + m.group(2), s, count=1, flags=re.S)
