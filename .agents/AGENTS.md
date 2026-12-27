@@ -121,7 +121,7 @@
    - Vercel の1日100回デプロイ制限を回避するため、複数ファイルや一括修正の作業は**「たった1回の Git Commit & Push ＋ 1回の Vercel 一括デプロイ（npx vercel deploy --prod）」**にまとめること。個別の細切れデプロイは厳禁。
 
 2. **GitHub Actions クラウド自動定時配信 (Cloud Automation)**
-   - 毎朝10:00 JST のコラム自動更新・公開は、ローカル Mac のスリープやキーチェーン認証エラーの影響を受けないよう、**GitHub Actions サーバーサイド（`.github/workflows/daily_column.yml`）** で自動実行すること。
+   - 毎朝 8:05 JST のコラム自動更新・公開（1日1本。2026-12-21 から）は、ローカル Mac のスリープやキーチェーン認証エラーの影響を受けないよう、**GitHub Actions サーバーサイド（`.github/workflows/daily_column.yml`）** で自動実行すること。
 
 3. **スクリプトの環境独立性**
    - パイプライン用スクリプト（`run_matching_column_pipeline.py` 等）は、実行場所を問わないよう動的パス（`os.path.dirname(os.path.abspath(__file__))`）を使用すること。
