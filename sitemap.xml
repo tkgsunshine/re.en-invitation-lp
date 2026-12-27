@@ -48,6 +48,18 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://re-en.jp/data</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://re-en.jp/check</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://re-en.jp/column-detail-327</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
@@ -187,7 +199,7 @@
   </url>
   <url>
     <loc>https://re-en.jp/column-detail-304</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -331,7 +343,7 @@
   </url>
   <url>
     <loc>https://re-en.jp/column-detail-280</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -355,7 +367,7 @@
   </url>
   <url>
     <loc>https://re-en.jp/column-detail-276</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -565,7 +577,7 @@
   </url>
   <url>
     <loc>https://re-en.jp/column-detail-241</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1026,12 +1038,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://re-en.jp/column-detail-164</loc>
-    <lastmod>2026-10-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://re-en.jp/column-detail-163</loc>
     <lastmod>2026-10-28</lastmod>
     <changefreq>monthly</changefreq>
@@ -1219,7 +1225,7 @@
   </url>
   <url>
     <loc>https://re-en.jp/column-detail-132</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1254,19 +1260,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://re-en.jp/column-detail-126</loc>
-    <lastmod>2026-10-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://re-en.jp/column-detail-125</loc>
-    <lastmod>2026-10-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://re-en.jp/column-detail-124</loc>
     <lastmod>2026-10-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -1309,12 +1303,6 @@
   </url>
   <url>
     <loc>https://re-en.jp/column-detail-117</loc>
-    <lastmod>2026-10-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://re-en.jp/column-detail-116</loc>
     <lastmod>2026-10-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -1381,7 +1369,7 @@
   </url>
   <url>
     <loc>https://re-en.jp/column-detail-77</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1434,12 +1422,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://re-en.jp/column-detail-61</loc>
-    <lastmod>2026-10-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://re-en.jp/column-detail-58</loc>
     <lastmod>2026-10-28</lastmod>
     <changefreq>monthly</changefreq>
@@ -1453,13 +1435,7 @@
   </url>
   <url>
     <loc>https://re-en.jp/column-detail-54</loc>
-    <lastmod>2026-10-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://re-en.jp/column-detail-53</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1471,7 +1447,7 @@
   </url>
   <url>
     <loc>https://re-en.jp/column-detail-49</loc>
-    <lastmod>2026-10-28</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1602,12 +1578,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://re-en.jp/column-detail-19</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://re-en.jp/column-detail-18</loc>
     <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
@@ -1633,7 +1603,7 @@
   </url>
   <url>
     <loc>https://re-en.jp/column-detail-12</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1645,12 +1615,6 @@
   </url>
   <url>
     <loc>https://re-en.jp/column-detail-10</loc>
-    <lastmod>2026-10-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://re-en.jp/column-detail-9</loc>
     <lastmod>2026-10-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -1676,12 +1640,6 @@
   <url>
     <loc>https://re-en.jp/column-detail-3</loc>
     <lastmod>2026-12-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://re-en.jp/column-detail</loc>
-    <lastmod>2026-06-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
