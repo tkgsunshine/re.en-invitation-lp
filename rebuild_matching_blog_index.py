@@ -163,13 +163,22 @@ def main():
     print("Rebuilding column.html card list and sidebar widget...")
     detail_meta_list.sort(key=lambda x: x["vol"], reverse=True)
 
+    # 表示を軽くする（2026-12-22）:
+    # - 1ページ目の10本だけ最初から表示し、11本目以降は hidden にする（app.js のページ送り・絞り込みで表示する。
+    #   以前は全記事を表示してから app.js で隠していたため、画像の読み込みと描き直しが重かった）
+    # - 最初に見える4本は、ふわっと出す演出（reveal）を付けず、画像をすぐ読み込む（1本目は最優先）
+    FIRST_PAGE, ABOVE_FOLD = 10, 4
     cards_html_list = []
-    for meta in detail_meta_list:
+    for idx, meta in enumerate(detail_meta_list):
+        reveal_cls = "" if idx < ABOVE_FOLD else " reveal"
+        hidden_attr = "" if idx < FIRST_PAGE else " hidden"
+        img_loading = ('loading="eager" fetchpriority="high"' if idx == 0
+                       else 'loading="eager"' if idx < ABOVE_FOLD else 'loading="lazy"')
         card_html = f"""              <!-- Card {meta['vol']} -->
-              <a href="{meta['clean_url']}" class="column-card reveal">
+              <a href="{meta['clean_url']}" class="column-card{reveal_cls}"{hidden_attr}>
                 <div class="column-card__thumb">
                   <span class="column-card__badge">{meta['category']}</span>
-                  <img src="{meta['img_path']}" alt="{meta['title']}" class="column-card__img" loading="lazy" width="400" height="250">
+                  <img src="{meta['img_path']}" alt="{meta['title']}" class="column-card__img" {img_loading} width="400" height="250">
                 </div>
                 <div class="column-card__content">
                   <div class="column-card__meta">
