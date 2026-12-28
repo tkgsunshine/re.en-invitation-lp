@@ -2,6 +2,96 @@
   "cleanUrls": true,
   "redirects": [
     {
+      "source": "/column-detail-61.html",
+      "destination": "/column-detail-132",
+      "permanent": true
+    },
+    {
+      "source": "/column-detail-61",
+      "destination": "/column-detail-132",
+      "permanent": true
+    },
+    {
+      "source": "/column-detail-124.html",
+      "destination": "/column-detail-15",
+      "permanent": true
+    },
+    {
+      "source": "/column-detail-124",
+      "destination": "/column-detail-15",
+      "permanent": true
+    },
+    {
+      "source": "/column-detail-19.html",
+      "destination": "/column-detail-54",
+      "permanent": true
+    },
+    {
+      "source": "/column-detail-19",
+      "destination": "/column-detail-54",
+      "permanent": true
+    },
+    {
+      "source": "/column-detail-9.html",
+      "destination": "/column-detail-3",
+      "permanent": true
+    },
+    {
+      "source": "/column-detail-9",
+      "destination": "/column-detail-3",
+      "permanent": true
+    },
+    {
+      "source": "/column-detail-126.html",
+      "destination": "/column-detail-63",
+      "permanent": true
+    },
+    {
+      "source": "/column-detail-126",
+      "destination": "/column-detail-63",
+      "permanent": true
+    },
+    {
+      "source": "/column-detail-53.html",
+      "destination": "/column-detail-77",
+      "permanent": true
+    },
+    {
+      "source": "/column-detail-53",
+      "destination": "/column-detail-77",
+      "permanent": true
+    },
+    {
+      "source": "/column-detail-164.html",
+      "destination": "/column-detail-122",
+      "permanent": true
+    },
+    {
+      "source": "/column-detail-164",
+      "destination": "/column-detail-122",
+      "permanent": true
+    },
+    {
+      "source": "/column-detail-116.html",
+      "destination": "/column-detail-168",
+      "permanent": true
+    },
+    {
+      "source": "/column-detail-116",
+      "destination": "/column-detail-168",
+      "permanent": true
+    },
+    {
+      "source": "/column-detail.html",
+      "destination": "/column-detail-17",
+      "permanent": true
+    },
+    {
+      "source": "/column-detail",
+      "destination": "/column-detail-17",
+      "permanent": true
+    },
+    {
       "source": "/column-detail-22.html",
       "destination": "/column-detail-20",
       "permanent": true
@@ -63,12 +153,12 @@
     },
     {
       "source": "/column-detail-72.html",
-      "destination": "/column-detail-53",
+      "destination": "/column-detail-77",
       "permanent": true
     },
     {
       "source": "/column-detail-72",
-      "destination": "/column-detail-53",
+      "destination": "/column-detail-77",
       "permanent": true
     },
     {
@@ -203,12 +293,12 @@
     },
     {
       "source": "/column-detail-102.html",
-      "destination": "/column-detail-61",
+      "destination": "/column-detail-132",
       "permanent": true
     },
     {
       "source": "/column-detail-102",
-      "destination": "/column-detail-61",
+      "destination": "/column-detail-132",
       "permanent": true
     },
     {
@@ -373,22 +463,22 @@
     },
     {
       "source": "/column-detail-82",
-      "destination": "/column-detail-53",
+      "destination": "/column-detail-77",
       "permanent": true
     },
     {
       "source": "/column-detail-82.html",
-      "destination": "/column-detail-53",
+      "destination": "/column-detail-77",
       "permanent": true
     },
     {
       "source": "/column-detail-92",
-      "destination": "/column-detail-53",
+      "destination": "/column-detail-77",
       "permanent": true
     },
     {
       "source": "/column-detail-92.html",
-      "destination": "/column-detail-53",
+      "destination": "/column-detail-77",
       "permanent": true
     },
     {
