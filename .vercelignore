@@ -12,3 +12,12 @@ REGULATIONS.md
 Re_en_source.zip
 .tempmediaStorage/
 scripts/fonts/
+
+# 社内の作業ルール・資料・スクリプト（サイトの一部ではないので、本番サイトに出さない）
+# 2026-12-22: CLAUDE.md、docs/ の週次レポートなどが https://re-en.jp/ から誰でも読めていたため追加
+/.claude/
+/.cursorrules
+/CLAUDE.md
+/docs/
+/scripts/
+/templates/
